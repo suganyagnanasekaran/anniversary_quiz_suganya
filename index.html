@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 6th Anniversary ❤️</title>
+  <meta name="description" content="A special anniversary quiz made with love">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating Hearts Background -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- ==================== WELCOME SCREEN ==================== -->
+  <section class="screen active" id="welcomeScreen">
+    <div class="welcome-card">
+      <div class="welcome-glow"></div>
+      <div class="welcome-hearts">
+        <span class="pulse-heart">💕</span>
+      </div>
+      <h1 class="welcome-title">Hey Love <span class="heart-icon">❤️</span></h1>
+      <p class="welcome-message">
+        I made something special for you.<br>
+        Let's see how well you remember<br>
+        <span class="highlight">our journey together!</span>
+      </p>
+      <div class="welcome-divider">
+        <span>💗</span>
+      </div>
+      <button class="btn btn-primary btn-glow" id="startBtn" onclick="startQuiz()">
+        <span class="btn-text">Start Quiz</span>
+        <span class="btn-sparkle">✨</span>
+      </button>
+      <p class="welcome-subtitle">15 questions about us</p>
+    </div>
+  </section>
+
+  <!-- ==================== QUIZ SCREEN ==================== -->
+  <section class="screen" id="quizScreen">
+    <div class="quiz-container">
+      <!-- Progress Bar -->
+      <div class="progress-wrapper">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-info">
+          <span class="progress-question" id="progressText">Question 1 of 15</span>
+          <span class="progress-score" id="scoreText">Score: 0</span>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="questionCard">
+        <div class="question-number" id="questionNumber">01</div>
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="options-grid" id="optionsGrid"></div>
+      </div>
+
+      <!-- Timer Bar -->
+      <div class="timer-bar">
+        <div class="timer-fill" id="timerFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESULT SCREEN (WIN) ==================== -->
+  <section class="screen" id="winScreen">
+    <div class="result-card win-card">
+      <button class="back-btn back-btn-corner" onclick="goHome()">← Home</button>
+      <div class="confetti-container" id="confettiContainer"></div>
+      <div class="result-glow"></div>
+      <div class="trophy">🏆</div>
+      <h1 class="result-title">
+        <span class="heart-beat">❤️</span> 
+        Happy 6th Anniversary 
+        <span class="heart-beat">❤️</span>
+      </h1>
+      <div class="result-score" id="winScore"></div>
+      <p class="result-message">
+        6 beautiful years, countless memories, endless love.<br><br>
+        Thank you for being my happiness, my strength, and my forever.<br>
+        No matter where life takes us, <strong>I'll always choose you.</strong> ❤️
+      </p>
+      <div class="result-buttons">
+        <button class="btn btn-surprise" onclick="showSurprise('gallery')">
+          <span>📸</span> See Our Memories
+        </button>
+        <button class="btn btn-surprise" onclick="showSurprise('letter')">
+          <span>💌</span> Love Letter
+        </button>
+        <button class="btn btn-surprise" onclick="showSurprise('countdown')">
+          <span>⏰</span> Our Time Together
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESULT SCREEN (RETRY) ==================== -->
+  <section class="screen" id="failScreen">
+    <div class="result-card fail-card">
+      <button class="back-btn back-btn-corner" onclick="goHome()">← Home</button>
+      <div class="result-glow"></div>
+      <div class="trophy">😄</div>
+      <h1 class="result-title fail-title">Oops!</h1>
+      <div class="result-score" id="failScore"></div>
+      <p class="result-message">
+        Looks like you need to spend more time<br>
+        with your wife <span class="heart-beat">❤️</span>
+      </p>
+      <button class="btn btn-primary btn-glow" onclick="retryQuiz()">
+        <span class="btn-text">Retry Quiz</span>
+        <span class="btn-sparkle">💪</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== SURPRISE: GALLERY ==================== -->
+  <section class="screen" id="galleryScreen">
+    <div class="surprise-container">
+      <button class="back-btn" onclick="goBackToResult()">← Back</button>
+      <h1 class="surprise-title">Our Photos 📸</h1>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" style="--delay: 0.1s">
+          <img src="photos/photo1.jpg" alt="Our Photo" class="gallery-photo">
+        </div>
+        <div class="gallery-item" style="--delay: 0.2s">
+          <img src="photos/photo2.jpg" alt="Our Photo" class="gallery-photo">
+        </div>
+        <div class="gallery-item" style="--delay: 0.3s">
+          <img src="photos/photo3.jpg" alt="Our Photo" class="gallery-photo">
+        </div>
+        <div class="gallery-item" style="--delay: 0.4s">
+          <img src="photos/photo4.jpg" alt="Our Photo" class="gallery-photo">
+        </div>
+        <div class="gallery-item" style="--delay: 0.5s">
+          <img src="photos/photo5.jpg" alt="Our Photo" class="gallery-photo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SURPRISE: LOVE LETTER ==================== -->
+  <section class="screen" id="letterScreen">
+    <div class="surprise-container">
+      <button class="back-btn" onclick="goBackToResult()">← Back</button>
+      <div class="letter-card">
+        <div class="letter-seal">💌</div>
+        <h1 class="letter-title">A Letter For You</h1>
+        <div class="letter-content">
+          <p>My Dearest Love,</p>
+          <p>
+            Thank you for loving me every single day. 
+            Life became so beautiful because of you.
+          </p>
+          <p>
+            You are my morning smile, my midnight thought, 
+            and every wonderful moment in between. 
+            Every day with you feels like a beautiful dream 
+            I never want to wake up from.
+          </p>
+          <p>
+            Through every storm and every sunshine, 
+            you held my hand and made everything better. 
+            You are not just my partner — you are my best friend, 
+            my biggest supporter, and my entire world.
+          </p>
+          <p>
+            Here's to 6 incredible years, and to forever more. 
+            I love you more than words could ever express.
+          </p>
+          <p class="letter-signature">
+            na mudal mudal ai eluthiya kadal lines ❤️<br>
+            Forever Yours,<br>
+            <span class="signature-heart">❤️</span> Your Love
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SURPRISE: COUNTDOWN ==================== -->
+  <section class="screen" id="countdownScreen">
+    <div class="surprise-container">
+      <button class="back-btn" onclick="goBackToResult()">← Back</button>
+      <h1 class="surprise-title">Together For 6 Years ❤️</h1>
+      <p class="countdown-subtitle">And counting every beautiful second...</p>
+      <div class="countdown-grid">
+        <div class="countdown-item">
+          <div class="countdown-value" id="cdYears">6</div>
+          <div class="countdown-label">Years</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="cdDays">0</div>
+          <div class="countdown-label">Days</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="cdHours">0</div>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="cdMinutes">0</div>
+          <div class="countdown-label">Minutes</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="cdSeconds">0</div>
+          <div class="countdown-label">Seconds</div>
+        </div>
+      </div>
+      <div class="countdown-footer">
+        <p class="forever-text">And after all these years…<br>
+        You're still my favorite person <span class="heart-beat">❤️</span></p>
+        <button class="btn btn-primary btn-glow" onclick="showForever()">
+          <span class="btn-text">Forever Together</span>
+          <span class="btn-sparkle">💞</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOREVER SCREEN ==================== -->
+  <section class="screen" id="foreverScreen">
+    <div class="forever-container">
+      <button class="back-btn back-btn-corner" onclick="goBackToResult()">← Back</button>
+      <div class="forever-hearts" id="foreverHearts"></div>
+      <h1 class="forever-title">Forever & Always</h1>
+      <p class="forever-subtitle">I Love You ❤️</p>
+      <div class="infinity-symbol">∞</div>
+    </div>
+  </section>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/05/27/audio_1808f3030e.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="musicToggle" onclick="toggleMusic()" title="Play Varayo Varayo 🎵">
+    🎵
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
